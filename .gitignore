@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Project datasets (large files generated dynamically)
+data/*.json
+
+# Training output weights & check points
+results/
+
+# Logs and telemetry
+*.log
+.agents/
+.gemini/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
