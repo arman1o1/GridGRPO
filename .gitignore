@@ -4,21 +4,27 @@ venv/
 env/
 ENV/
 
-# Python cache and bytecode
+# Python cache, build, and tool artifacts
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 .ipynb_checkpoints/
 
-# Project datasets (large files generated dynamically)
+# Project datasets (generated dynamically)
 data/*.json
 
-# Training output weights & check points
+# Training output weights & checkpoints
 results/
 
-# Logs and telemetry
+# Logs and local agent state
 *.log
 .agents/
 .gemini/
