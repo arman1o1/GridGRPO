@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridgrpo"
+version = "0.2.0"
+description = "GRPO reinforcement learning pipeline for training small language models on 4x4 Sudoku logic puzzles."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "arman1o1" },
+]
+keywords = ["grpo", "reinforcement-learning", "rlvr", "sudoku", "reasoning", "llm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+train = [
+    "accelerate>=1.0.0",
+    "bitsandbytes>=0.44.0",
+    "datasets>=3.0.0",
+    "peft>=0.13.0",
+    "torch>=2.3.0",
+    "tqdm>=4.66.0",
+    "transformers>=4.46.0",
+    "trl>=0.18.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+gridgrpo-generate = "gridgrpo.sudoku_generator:main"
+gridgrpo-train = "gridgrpo.train:main"
+gridgrpo-eval = "gridgrpo.evaluate:main"
+
+[project.urls]
+Homepage = "https://github.com/arman1o1/GridGRPO"
+Repository = "https://github.com/arman1o1/GridGRPO"
+Issues = "https://github.com/arman1o1/GridGRPO/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
